@@ -1,7 +1,7 @@
 Things to **ALWAYS**:
 1. ALWAYS use [eslint](https://eslint.org/) (linter) to test your code. 
 WHY? It will catch majority of silly mistakes. I recommend using airbnb code style. Also, see [Prettier](https://prettier.io/) and start using those. I can't stress this enough - Javascript is one nasty little bitch and you must be very strict or your life will be a misery.
-2. ALWAYS use `let` or `const` when creating a variable. Otherwise you will end up with garbage global variables.
+2. ALWAYS use `let` or `const` when creating a variable. (Even go further and think about using `const` wherever you can). If you continue using python-style `someName = 123` you will end up with garbage global variables.
 Also, forget about using `var`. If you don't believe me [read this](https://dev.to/johnwolfe820/should-you-never-truly-use-var-bdi). Again, linter will help you catch this.
 3. ALWAYS use strict comparison `===`. Why? Most of the time this is what you want. Unless you want something special, but then make sure you understand [how type coercion affects comparison](https://stackoverflow.com/a/359509/678074).
 4. corollary from the point above: ALWAYS be careful when using type-coercion operations, like `+` or `==`. Just see this: `13 + !0;`. [source1](https://www.sitepoint.com/javascript-truthy-falsy/) [read more about type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#Loose_equality_using)
