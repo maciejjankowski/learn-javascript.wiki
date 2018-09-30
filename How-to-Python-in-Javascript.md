@@ -1,1 +1,14 @@
-terefere
+Things to **ALWAYS**:
+1. ALWAYS use [eslint](https://eslint.org/) (linter) to test your code. 
+WHY? It will catch majority of silly mistakes. I recommend using airbnb code style. Also, see [Prettier](https://prettier.io/) and start using those. I can't stress this enough - Javascript is one nasty little bitch and you must be very strict or your life will be a misery.
+2. ALWAYS use `let` or `const` when creating a variable. Otherwise you will end up with garbage global variables.
+Also, forget about using `var`. If you don't believe me [read this](https://dev.to/johnwolfe820/should-you-never-truly-use-var-bdi). Again, linter will help you catch this.
+3. ALWAYS use strict comparison `===`. Why? Most of the time this is what you want. Unless you want something special, but then make sure you understand [how type coercion affects comparison](https://stackoverflow.com/a/359509/678074).
+4. corollary from the point above: ALWAYS be careful when using type-coercion operations, like `+` or `==`. Just see this: `13 + !0;`. [source1](https://www.sitepoint.com/javascript-truthy-falsy/) [read more about type coercion](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness#Loose_equality_using)
+5. ALWAYS use semicolons. There will be people who tell you you don't need to. They are right of course, but they also know how to avoid silly mistakes. So just use that `;` at the end of the line, just to be clear what you mean.
+6. Almost ALWAYS avoid `for ... in`. It is a [tricky bastard](https://www.carlschroedl.com/blog/comp/avoid-for-in-in-javascript/2014/11/05/). Use `for ... of` or `forEach`. Much less trouble.
+
+Things to ALWAYS be careful:
+1. `this` is not what it seems. While `this` *should* point to the current object, sometimes it points to "global object", i.e. `window` and you have to fix it manually. Your friends: `bind`, `call`, `apply`, *arrow function* `=>` and *closures* will help you fix `this` issue. BE especially careful when using `setTimeout`, `forEach`, event handlers and other places where you specify a callback.
+2. Functions that *sometimes* don't return a value. i.e. when you return from a conditional expression `if` and there is a possibility that `if` clause does not cover all possibilities tested in the `if`. In such case your function returns `undefined` and the rest of your code get's poisoned with `undefined` and there will be no error thrown. i.e. `"Mr " + getMrRightsName()` becomes `"Mr undefined"`.
+3. `setTimeout` is tricky. Not only it [is inaccurate](https://stackoverflow.com/a/9576841/678074) but also the callback function in called in the global context. It is a common mistake to assume you can just iterate over a variable `i` and the `setTimeout` callback will have that variable's value when called (the loop has finished, the `i` is at the last value, and your callback will see the last value.
